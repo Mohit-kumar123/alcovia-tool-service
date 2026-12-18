@@ -10,7 +10,7 @@ import { toPublicSession } from "./session.service";
 export function rescheduleSession(caller: ICallerContext, args: ToolArgs<"reschedule_session">) {
   const session = dataRepository.getSessionById(args.session_id);
 
-  if (!session) {
+  if (!session || !caller.allowedStudentIds.includes(session.student_id)) {
     throw new ToolError("forbidden", "Session is unavailable or inaccessible.");
   }
 

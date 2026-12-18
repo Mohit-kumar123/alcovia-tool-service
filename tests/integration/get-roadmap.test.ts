@@ -46,13 +46,42 @@ describe("POST /tools/get_roadmap", () => {
     expect(response.body.error.code).toBe("not_found");
   });
 
-  it("should preserve milestone statuses as recorded", async () => {
-    const response = await callTool("ST002", "teen", "ST002");
+  it.each([
+    ["ST002", "teen"],
+    ["P002", "parent"],
+    ["C01", "coach"],
+  ] as const)(
+    "should report conflicting milestone information to authorized caller %s",
+    async (callerId, role) => {
+      const response = await callTool(callerId, role, "ST002");
+
+      expect(response.status).toBe(400);
+      expect(response.body.ok).toBe(false);
+      expect(response.body.error.code).toBe("needs_clarification");
+
+      expect(response.body.error.message).toContain("Build the first prototype");
+
+      expect(response.body).not.toHaveProperty("data");
+    },
+  );
+
+  it("should still return the original progress record for clarification", async () => {
+    const response = await request(app)
+      .post("/tools/get_progress")
+      .send({
+        caller_id: "ST002",
+        role: "teen",
+        args: { student_id: "ST002" },
+      });
 
     expect(response.status).toBe(200);
-    expect(response.body.data.goals[0].milestones[1]).toMatchObject({
-      milestone_id: "ST002-G1-M2",
-      status: "done",
-    });
+
+    expect(response.body.data.entries).toContainEqual(
+      expect.objectContaining({
+        log_id: "L057",
+        date: "2026-12-18",
+        text: expect.stringContaining("still pending"),
+      }),
+    );
   });
 });

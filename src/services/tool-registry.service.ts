@@ -10,6 +10,7 @@ const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
     "Never assume or guess a student ID.",
 
   get_roadmap:
+    "A needs_clarification error indicates conflicting recorded milestone information; use get_progress and ask the assigned coach to verify the status. " +
     "Retrieve the goals, milestones, due dates and recorded statuses for an authorized student. " +
     "Use the student's exact ID obtained from list_students. " +
     "Roadmap statuses represent the stored roadmap snapshot. " +

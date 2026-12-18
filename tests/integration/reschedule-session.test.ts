@@ -176,4 +176,18 @@ describe("POST /tools/reschedule_session", () => {
       spy.mockRestore();
     }
   });
+
+  it("should not reveal whether an inaccessible session exists", async () => {
+    const datetime = "2026-12-28T17:30:00+05:30";
+
+    const unknown = await callTool("P001", "parent", "S999", datetime);
+    const inaccessible = await callTool("P001", "parent", "S005", datetime);
+
+    expect(unknown.status).toBe(403);
+    expect(inaccessible.status).toBe(403);
+
+    expect(unknown.body).toEqual(inaccessible.body);
+
+    expect(actionLogRepository.getEntries()).toHaveLength(0);
+  });
 });

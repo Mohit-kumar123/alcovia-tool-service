@@ -24,6 +24,35 @@ describe("POST /tools/search_faqs", () => {
     expect(response.body.data.results[0].faq_id).toBe("F004");
   });
 
+  it.each([
+    "what is the programme fee",
+    "can I change my coach",
+    "when is my next mentor session",
+    "how do I reschedule my dentist session",
+    "can I get a refund for a missed session",
+    "how many sessions a month",
+  ])("should abstain from unrelated or unsupported query: %s", async (query) => {
+    const response = await callTool("P001", "parent", query);
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.results).toEqual([]);
+  });
+
+  it.each([
+    ["payment options", "F014"],
+    ["workshop timings", "F009"],
+    ["refund after 14 days", "F018"],
+    ["how long is a coach check-in", "F004"],
+    ["how many reschedules per month", "F017"],
+    ["how to talk to my coach", "F006"],
+    ["privacy policy", "F019"],
+  ] as const)("should recognize the supported FAQ paraphrase: %s", async (query, faqId) => {
+    const response = await callTool("P001", "parent", query);
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.results[0].faq_id).toBe(faqId);
+  });
+
   it("should return the latest refund policy", async () => {
     const response = await callTool("P001", "parent", "refund policy");
 
