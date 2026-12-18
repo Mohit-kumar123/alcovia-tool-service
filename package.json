@@ -23,15 +23,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gaurav-alcovia/sde-intern-take-home.git"
+    "url": "git+https://github.com/Mohit-kumar123/alcovia-tool-service.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Mohit Kumar",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/gaurav-alcovia/sde-intern-take-home/issues"
+    "url": "https://github.com/Mohit-kumar123/alcovia-tool-service/issues"
   },
-  "homepage": "https://github.com/gaurav-alcovia/sde-intern-take-home#readme",
+  "homepage": "https://github.com/Mohit-kumar123/alcovia-tool-service#readme",
   "dependencies": {
     "express": "5.3.0",
     "luxon": "3.7.2",
