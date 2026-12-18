@@ -1,4 +1,3 @@
-
 import {
   resolveCaller,
   requireStudentAccess,
@@ -19,26 +18,17 @@ describe("Authorization", () => {
     expect(getAuthorizedStudents(caller)).toHaveLength(2);
   });
 
-  it.each(["P006", "P007"])(
-    "should allow linked parent %s to access a child",
-    (parentId) => {
-      const caller = resolveCaller(parentId, "parent");
+  it.each(["P006", "P007"])("should allow linked parent %s to access a child", (parentId) => {
+    const caller = resolveCaller(parentId, "parent");
 
-      expect(caller.allowedStudentIds).toEqual(["ST008"]);
-    },
-  );
+    expect(caller.allowedStudentIds).toEqual(["ST008"]);
+  });
 
   it("should restrict coaches to assigned students", () => {
     const caller = resolveCaller("C02", "coach");
 
     expect(caller.allowedStudentIds).toEqual(
-      expect.arrayContaining([
-        "ST003",
-        "ST006",
-        "ST009",
-        "ST011",
-        "ST014",
-      ]),
+      expect.arrayContaining(["ST003", "ST006", "ST009", "ST011", "ST014"]),
     );
 
     expect(caller.allowedStudentIds).toHaveLength(5);

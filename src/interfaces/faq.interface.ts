@@ -1,4 +1,3 @@
-
 export interface IFaq {
   faq_id: string;
   question: string;

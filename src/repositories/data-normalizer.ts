@@ -1,4 +1,3 @@
-
 import { IDataset } from "../interfaces/dataset.interface";
 import { ISession } from "../interfaces/session.interface";
 import { normalizeDate, normalizeId } from "../utils/normalization";
@@ -18,9 +17,7 @@ function normalizeSessions(sessions: ISession[]): ISession[] {
 
     if (existing) {
       if (JSON.stringify(existing) !== JSON.stringify(normalized)) {
-        throw new Error(
-          `Conflicting session records: ${normalized.session_id}`,
-        );
+        throw new Error(`Conflicting session records: ${normalized.session_id}`);
       }
 
       continue;

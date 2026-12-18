@@ -1,4 +1,3 @@
-
 import { ToolErrorCode } from "../types/tool.types";
 
 export class ToolError extends Error {

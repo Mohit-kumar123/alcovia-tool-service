@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 import { TOOL_ROLES } from "../types/tool.types";
 
@@ -57,6 +56,4 @@ export type ToolRequest = z.infer<typeof toolRequestSchema>;
 
 export type ToolName = keyof typeof TOOL_ARGUMENT_SCHEMAS;
 
-export type ToolArgs<T extends ToolName> = z.infer<
-  (typeof TOOL_ARGUMENT_SCHEMAS)[T]
->;
+export type ToolArgs<T extends ToolName> = z.infer<(typeof TOOL_ARGUMENT_SCHEMAS)[T]>;

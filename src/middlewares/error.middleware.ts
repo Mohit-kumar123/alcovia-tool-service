@@ -1,4 +1,3 @@
-
 import { ErrorRequestHandler, RequestHandler } from "express";
 import { ToolErrorCode } from "../types/tool.types";
 import { ToolError } from "../utils/tool-error";
@@ -14,12 +13,7 @@ export const notFoundHandler: RequestHandler = (_req, _res, next) => {
   next(new ToolError("not_found", "Requested endpoint was not found."));
 };
 
-export const errorHandler: ErrorRequestHandler = (
-  error: unknown,
-  _req,
-  res,
-  next,
-) => {
+export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, next) => {
   if (res.headersSent) {
     next(error);
     return;

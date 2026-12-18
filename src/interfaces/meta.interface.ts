@@ -1,4 +1,3 @@
-
 export interface IMeta {
   now: string;
   timezone: string;

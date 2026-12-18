@@ -1,16 +1,9 @@
-
 import request from "supertest";
 import app from "../../src/app";
 
 describe("POST /tools/list_students", () => {
-  function callTool(
-    caller_id: string,
-    role: string,
-    args: Record<string, unknown> = {},
-  ) {
-    return request(app)
-      .post("/tools/list_students")
-      .send({ caller_id, role, args });
+  function callTool(caller_id: string, role: string, args: Record<string, unknown> = {}) {
+    return request(app).post("/tools/list_students").send({ caller_id, role, args });
   }
 
   it("should match the official sample response", async () => {

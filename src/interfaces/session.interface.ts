@@ -1,4 +1,3 @@
-
 export interface ISession {
   session_id: string;
   student_id: string;

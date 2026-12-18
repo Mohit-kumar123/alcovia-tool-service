@@ -1,8 +1,4 @@
-
-import {
-  toolRequestSchema,
-  TOOL_ARGUMENT_SCHEMAS,
-} from "../../src/schemas/tool.schemas";
+import { toolRequestSchema, TOOL_ARGUMENT_SCHEMAS } from "../../src/schemas/tool.schemas";
 import { validateSchema } from "../../src/utils/validation";
 
 describe("Request validation", () => {

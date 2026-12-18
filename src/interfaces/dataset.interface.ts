@@ -1,4 +1,3 @@
-
 import { IStudent, IParent, ICoach } from "./people.interface";
 import { IRoadmap, IProgressLog } from "./learning.interface";
 import { ISession } from "./session.interface";

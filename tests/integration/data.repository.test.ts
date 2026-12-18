@@ -1,4 +1,3 @@
-
 import { DataRepository } from "../../src/repositories/data.repository";
 import { loadDataset } from "../../src/repositories/data-loader";
 import { getNowISO } from "../../src/utils/clock";
@@ -29,9 +28,7 @@ describe("DataRepository", () => {
   it("should normalize student IDs", () => {
     expect(repository.getStudentById(" st003 ")?.student_id).toBe("ST003");
 
-    const entry = repository
-      .getProgressByStudentId("ST003")
-      .find((log) => log.log_id === "L010");
+    const entry = repository.getProgressByStudentId("ST003").find((log) => log.log_id === "L010");
 
     expect(entry?.student_id).toBe("ST003");
   });
@@ -40,16 +37,11 @@ describe("DataRepository", () => {
     ["ST002", "L006", "2026-12-17"],
     ["ST006", "L023", "2026-12-07"],
     ["ST011", "L042", "2026-11-09"],
-  ])(
-    "should normalize progress dates for %s (%s)",
-    (studentId, logId, expectedDate) => {
-      const entry = repository
-        .getProgressByStudentId(studentId)
-        .find((log) => log.log_id === logId);
+  ])("should normalize progress dates for %s (%s)", (studentId, logId, expectedDate) => {
+    const entry = repository.getProgressByStudentId(studentId).find((log) => log.log_id === logId);
 
-      expect(entry?.date).toBe(expectedDate);
-    },
-  );
+    expect(entry?.date).toBe(expectedDate);
+  });
 
   it("should handle missing student data", () => {
     expect(repository.getRoadmapByStudentId("ST015")).toBeUndefined();
@@ -66,23 +58,17 @@ describe("DataRepository", () => {
 
     session.start = "2027-01-10T17:30:00+05:30";
 
-    expect(repository.getSessionById("S005")?.start).toBe(
-      "2026-12-29T16:30:00+05:30",
-    );
+    expect(repository.getSessionById("S005")?.start).toBe("2026-12-29T16:30:00+05:30");
   });
 
   it("should update session state and restore it on reset", () => {
     repository.updateSessionStart("S005", "2026-12-28T17:30:00+05:30");
 
-    expect(repository.getSessionById("S005")?.start).toBe(
-      "2026-12-28T17:30:00+05:30",
-    );
+    expect(repository.getSessionById("S005")?.start).toBe("2026-12-28T17:30:00+05:30");
 
     repository.reset();
 
-    expect(repository.getSessionById("S005")?.start).toBe(
-      "2026-12-29T16:30:00+05:30",
-    );
+    expect(repository.getSessionById("S005")?.start).toBe("2026-12-29T16:30:00+05:30");
   });
 
   it("should use the fixed application clock", () => {
