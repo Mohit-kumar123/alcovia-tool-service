@@ -1,4 +1,5 @@
 module.exports = {
+  maxWorkers: 1,
   testEnvironment: "node",
   roots: ["<rootDir>/tests"],
   testMatch: ["**/*.test.ts"],
