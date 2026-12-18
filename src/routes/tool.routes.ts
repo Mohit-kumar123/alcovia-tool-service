@@ -6,6 +6,7 @@ import { listStudents } from "../services/student.service";
 import { getRoadmap } from "../services/roadmap.service";
 import { listSessions } from "../services/session.service";
 import { getProgress } from "../services/progress.service";
+import { searchFaqs } from "../services/faq.service";
 
 const router = Router();
 
@@ -13,5 +14,6 @@ router.post("/list_students", createToolHandler(TOOL_ARGUMENT_SCHEMAS.list_stude
 router.post("/get_roadmap", createToolHandler(TOOL_ARGUMENT_SCHEMAS.get_roadmap, getRoadmap));
 router.post("/list_sessions", createToolHandler(TOOL_ARGUMENT_SCHEMAS.list_sessions, listSessions));
 router.post("/get_progress", createToolHandler(TOOL_ARGUMENT_SCHEMAS.get_progress, getProgress));
+router.post("/search_faqs", createToolHandler(TOOL_ARGUMENT_SCHEMAS.search_faqs, searchFaqs));
 
 export default router;
