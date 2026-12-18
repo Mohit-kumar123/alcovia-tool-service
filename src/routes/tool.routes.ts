@@ -10,6 +10,7 @@ import { searchFaqs } from "../services/faq.service";
 import { rescheduleSession } from "../services/reschedule.service";
 import { escalateToCoach } from "../services/escalation.service";
 import { logFeedback } from "../services/feedback.service";
+import { getToolDefinitions } from "../services/tool-registry.service";
 
 const router = Router();
 
@@ -27,5 +28,8 @@ router.post(
   createToolHandler(TOOL_ARGUMENT_SCHEMAS.escalate_to_coach, escalateToCoach),
 );
 router.post("/log_feedback", createToolHandler(TOOL_ARGUMENT_SCHEMAS.log_feedback, logFeedback));
+router.get("/", (_req, res) => {
+  res.status(200).json(getToolDefinitions());
+});
 
 export default router;
