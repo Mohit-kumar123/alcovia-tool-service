@@ -9,6 +9,7 @@ import { getProgress } from "../services/progress.service";
 import { searchFaqs } from "../services/faq.service";
 import { rescheduleSession } from "../services/reschedule.service";
 import { escalateToCoach } from "../services/escalation.service";
+import { logFeedback } from "../services/feedback.service";
 
 const router = Router();
 
@@ -25,5 +26,6 @@ router.post(
   "/escalate_to_coach",
   createToolHandler(TOOL_ARGUMENT_SCHEMAS.escalate_to_coach, escalateToCoach),
 );
+router.post("/log_feedback", createToolHandler(TOOL_ARGUMENT_SCHEMAS.log_feedback, logFeedback));
 
 export default router;
